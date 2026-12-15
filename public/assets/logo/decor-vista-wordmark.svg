@@ -1,0 +1,16 @@
+<svg width="1408" height="186" viewBox="0 0 1408 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bayon&amp;display=swap');
+    .brand-text {
+      font-family: 'Bayon', sans-serif;
+      font-size: 195px;
+      font-weight: 400;
+      letter-spacing: 12px;
+      fill: #C5A56A;
+      opacity: 0.65;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+  </style>
+  <text x="50%" y="54%" class="brand-text">DECOR VISTA</text>
+</svg>
