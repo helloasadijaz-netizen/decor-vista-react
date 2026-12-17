@@ -22,9 +22,16 @@ export function BlogPage() {
     const reveals = Array.from(root.querySelectorAll('.dv-blog-reveal'));
     if (!reveals.length) return undefined;
 
+    const markVisible = (el) => {
+      el.dataset.dvBlogRevealed = '1';
+      if (!el.classList.contains('is-visible')) {
+        el.classList.add('is-visible');
+      }
+    };
+
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion || typeof IntersectionObserver === 'undefined') {
-      reveals.forEach((el) => el.classList.add('is-visible'));
+      reveals.forEach(markVisible);
       return undefined;
     }
 
@@ -33,7 +40,7 @@ export function BlogPage() {
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
+          markVisible(entry.target);
           observer.unobserve(entry.target);
         });
       },
@@ -43,38 +50,77 @@ export function BlogPage() {
       },
     );
 
-    const initialInView = [];
-    reveals.forEach((el) => {
+    const classGuard =
+      'MutationObserver' in window
+        ? new MutationObserver((mutations) => {
+            mutations.forEach((m) => {
+              const t = m.target;
+              if (t instanceof Element && t.dataset.dvBlogRevealed === '1' && !t.classList.contains('is-visible')) {
+                t.classList.add('is-visible');
+              }
+            });
+          })
+        : null;
+
+    if (classGuard) {
+      reveals.forEach((el) => classGuard.observe(el, { attributes: true, attributeFilter: ['class'] }));
+    }
+
+    const isInViewport = (el) => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
       const rect = el.getBoundingClientRect();
-      if (rect.bottom < 0) {
-        el.classList.add('is-visible');
-      } else if (rect.top < window.innerHeight * 0.96) {
-        initialInView.push(el);
-      } else {
-        observer.observe(el);
-      }
-    });
+      return rect.bottom >= 0 && rect.top <= vh * 0.96;
+    };
 
     let raf1 = null;
     let raf2 = null;
-    if (initialInView.length) {
-      raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => {
-          initialInView.forEach((el, idx) => {
-            timers.push(
-              setTimeout(() => {
-                el.classList.add('is-visible');
-              }, Math.min(idx * 90, 360)),
-            );
-          });
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        const initialInView = [];
+        reveals.forEach((el) => {
+          if (isInViewport(el)) {
+            initialInView.push(el);
+          } else {
+            observer.observe(el);
+          }
+        });
+
+        initialInView.forEach((el, idx) => {
+          timers.push(
+            setTimeout(() => {
+              markVisible(el);
+            }, Math.min(idx * 90, 360)),
+          );
         });
       });
-    }
+    });
+
+    let scrollRaf = 0;
+    const onScrollCheck = () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        reveals.forEach((el) => {
+          if (el.dataset.dvBlogRevealed === '1') return;
+          if (isInViewport(el)) {
+            markVisible(el);
+            observer.unobserve(el);
+          }
+        });
+      });
+    };
+
+    window.addEventListener('scroll', onScrollCheck, { passive: true });
+    window.addEventListener('resize', onScrollCheck, { passive: true });
 
     return () => {
       observer.disconnect();
+      if (classGuard) classGuard.disconnect();
+      window.removeEventListener('scroll', onScrollCheck);
+      window.removeEventListener('resize', onScrollCheck);
       if (raf1) cancelAnimationFrame(raf1);
       if (raf2) cancelAnimationFrame(raf2);
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
       timers.forEach((t) => clearTimeout(t));
     };
   }, []);

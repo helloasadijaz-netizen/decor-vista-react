@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HOME_FAQ_ITEMS } from '../../data/faqData';
 import { SlidePillButton } from './SlidePillButton';
 
@@ -23,30 +23,75 @@ function FaqChevronIcon() {
 
 export function FaqSection({ items = HOME_FAQ_ITEMS }) {
   const [openIndex, setOpenIndex] = useState(null);
+  const openIndexRef = useRef(null);
+  const prevOpenIndexRef = useRef(null);
+  const itemRefs = useRef([]);
   const ansRefs = useRef([]);
 
+  openIndexRef.current = openIndex;
+
+  // Reset accordion drawer defaults on mount or when FAQ item list changes (e.g., Home <-> Service)
   useEffect(() => {
+    setOpenIndex(null);
+    prevOpenIndexRef.current = null;
+    ansRefs.current.forEach((ansWrap) => {
+      if (!ansWrap) return;
+      ansWrap.style.display = 'block';
+      ansWrap.style.overflow = 'hidden';
+      ansWrap.style.maxHeight = '0px';
+    });
+  }, [items]);
+
+  // Attach transitionend listeners so open answers switch to maxHeight: 'none' on completion
+  useEffect(() => {
+    const cleanups = ansRefs.current.map((ansWrap, index) => {
+      if (!ansWrap) return null;
+      const onTransitionEnd = (e) => {
+        if (e.propertyName === 'max-height' && openIndexRef.current === index) {
+          ansWrap.style.maxHeight = 'none';
+        }
+      };
+      ansWrap.addEventListener('transitionend', onTransitionEnd);
+      return () => ansWrap.removeEventListener('transitionend', onTransitionEnd);
+    });
+
+    return () => {
+      cleanups.forEach((fn) => {
+        if (fn) fn();
+      });
+    };
+  }, [items]);
+
+  // Animate only drawers whose open state actually changed, with proper reflow for smooth open/close
+  useLayoutEffect(() => {
+    const prevIndex = prevOpenIndexRef.current;
+    prevOpenIndexRef.current = openIndex;
+
     ansRefs.current.forEach((ansWrap, index) => {
       if (!ansWrap) return;
-      const isOpen = index === openIndex;
-      if (isOpen) {
+      const isNowOpen = index === openIndex;
+      const wasOpen = index === prevIndex;
+
+      if (isNowOpen && !wasOpen) {
         ansWrap.style.display = 'block';
         ansWrap.style.overflow = 'hidden';
-        ansWrap.style.maxHeight = '0px';
-        ansWrap.style.opacity = '0';
-        ansWrap.style.transition = 'max-height 0.35s ease, opacity 0.35s ease';
-        requestAnimationFrame(() => {
-          ansWrap.style.maxHeight = `${ansWrap.scrollHeight + 20}px`;
-          ansWrap.style.opacity = '1';
-        });
-      } else {
+        const currentComputed = window.getComputedStyle(ansWrap).maxHeight;
+        if (!currentComputed || currentComputed === '0px') {
+          ansWrap.style.maxHeight = '0px';
+          void ansWrap.offsetHeight;
+        }
+        ansWrap.style.maxHeight = `${ansWrap.scrollHeight + 16}px`;
+      } else if (!isNowOpen && wasOpen) {
+        ansWrap.style.display = 'block';
         ansWrap.style.overflow = 'hidden';
-        ansWrap.style.transition = 'max-height 0.3s ease, opacity 0.3s ease';
+        if (ansWrap.style.maxHeight === 'none' || !ansWrap.style.maxHeight) {
+          ansWrap.style.maxHeight = `${ansWrap.scrollHeight}px`;
+          void ansWrap.offsetHeight;
+        }
         ansWrap.style.maxHeight = '0px';
-        ansWrap.style.opacity = '0';
       }
     });
-  }, [openIndex, items]);
+  }, [openIndex]);
 
   const handleToggle = (index) => {
     setOpenIndex((prev) => (prev === index ? null : index));
@@ -75,10 +120,15 @@ export function FaqSection({ items = HOME_FAQ_ITEMS }) {
           <div className="faq-wrapper">
             {items.map((item, index) => {
               const isOpen = index === openIndex;
+              const isRevealed = itemRefs.current[index]?.dataset?.dvRevealed === '1';
+
               return (
                 <div
                   key={`${item.question}-${index}`}
-                  className={`faq-single-accordion-wrap reveal-card w-dropdown${isOpen ? ' active' : ''}`}
+                  ref={(el) => {
+                    itemRefs.current[index] = el;
+                  }}
+                  className={`faq-single-accordion-wrap reveal-card w-dropdown${isOpen ? ' active w--open' : ''}${isRevealed ? ' is-visible' : ''}`}
                 >
                   <div
                     className={`faq-accordion-link w-dropdown-toggle${isOpen ? ' w--open' : ''}`}

@@ -281,8 +281,13 @@ export function AboutPage() {
         positionColumns(group, true);
       };
 
-      const rect = group.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+      const checkVisible = () => {
+        const rect = group.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        return rect.top < vh * 0.94 && rect.bottom > 0;
+      };
+
+      if (checkVisible()) {
         timers.push(setTimeout(run, 180));
       } else if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver(
@@ -303,14 +308,28 @@ export function AboutPage() {
       }
     });
 
+    const handleScrollCheck = () => {
+      groups.forEach((group) => {
+        if (triggeredMap.get(group)) return;
+        const rect = group.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < vh * 0.94 && rect.bottom > 0) {
+          triggeredMap.set(group, true);
+          positionColumns(group, true);
+        }
+      });
+    };
+
     const handleResize = () => {
       groups.forEach((group) => {
         if (triggeredMap.get(group)) positionColumns(group, false);
       });
     };
 
+    window.addEventListener('scroll', handleScrollCheck, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
     return () => {
+      window.removeEventListener('scroll', handleScrollCheck);
       window.removeEventListener('resize', handleResize);
       observers.forEach((o) => o.disconnect());
       timers.forEach((t) => clearTimeout(t));

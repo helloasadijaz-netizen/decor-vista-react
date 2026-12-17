@@ -2,10 +2,13 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 /**
- * Mirrors original initScrollReveal() across React route transitions:
- * - Elements above viewport reveal immediately without transition flash
- * - Elements inside initial viewport reveal smoothly on double-RAF + sibling stagger
- * - Elements below fold wait cleanly until scrolled into view via IntersectionObserver + scroll fallback
+ * Mirrors original Zenvira / Decor Vista scroll reveal choreography across React routes:
+ * - Preserves .reveal-text, .reveal-fade-up, .reveal-card, .reveal-slide-left, .reveal-slide-right transforms
+ * - Guards revealed elements with data-dv-revealed="1" + MutationObserver so React className updates
+ *   (e.g., opening an FAQ accordion or filtering tabs) never wipe .is-visible
+ * - Only reveals unvisited elements once they actually enter the viewport, so scrolling down OR
+ *   scrolling up after an anchor jump animates sections smoothly
+ * - Properly cleans up observers, timers, RAFs, and listeners on unmount / route change
  */
 export function useScrollReveal() {
   const { pathname } = useLocation();
@@ -16,26 +19,33 @@ export function useScrollReveal() {
     const revealTargets = Array.from(document.querySelectorAll(selector));
     if (!revealTargets.length) return undefined;
 
+    const markRevealed = (el) => {
+      el.dataset.dvRevealed = '1';
+      if (!el.classList.contains('is-visible')) {
+        el.classList.add('is-visible');
+      }
+    };
+
     const reducedMotion =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reducedMotion) {
-      revealTargets.forEach((el) => el.classList.add('is-visible'));
+      revealTargets.forEach(markRevealed);
       return undefined;
     }
 
     const timers = [];
 
     const revealElement = (el, delayMs) => {
-      if (el.classList.contains('is-visible')) return;
+      if (el.dataset.dvRevealed === '1' && el.classList.contains('is-visible')) return;
       if (delayMs > 0) {
         el.style.setProperty('--dv-reveal-delay', `${delayMs}ms`);
       }
-      el.classList.add('is-visible');
+      markRevealed(el);
       const cleanupId = window.setTimeout(() => {
         el.style.removeProperty('--dv-reveal-delay');
-      }, delayMs + 900);
+      }, delayMs + 950);
       timers.push(cleanupId);
     };
 
@@ -63,28 +73,24 @@ export function useScrollReveal() {
       return Math.min(fallbackIndex * 110, 330);
     };
 
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    const initialInView = [];
-
-    revealTargets.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom < 0) {
-        el.style.setProperty('--dv-reveal-delay', '0ms');
-        el.classList.add('is-visible');
-      } else if (rect.top <= vh * 0.94 && rect.bottom >= 0) {
-        initialInView.push(el);
-      }
-    });
-
-    let raf1 = 0;
-    let raf2 = 0;
-    if (initialInView.length) {
-      raf1 = window.requestAnimationFrame(() => {
-        raf2 = window.requestAnimationFrame(() => {
-          initialInView.forEach((el, idx) => {
-            revealElement(el, getStaggerDelay(el, idx));
-          });
+    // Guard against React className reconciliation stripping 'is-visible' on interactive elements
+    let classGuard = null;
+    if ('MutationObserver' in window) {
+      classGuard = new MutationObserver((mutations) => {
+        mutations.forEach((m) => {
+          const target = m.target;
+          if (
+            target instanceof Element &&
+            target.dataset.dvRevealed === '1' &&
+            !target.classList.contains('is-visible')
+          ) {
+            target.classList.add('is-visible');
+          }
         });
+      });
+
+      revealTargets.forEach((el) => {
+        classGuard.observe(el, { attributes: true, attributeFilter: ['class'] });
       });
     }
 
@@ -94,8 +100,17 @@ export function useScrollReveal() {
       });
     };
 
+    const isInViewport = (el, margin = 0.96) => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const r = el.getBoundingClientRect();
+      return r.bottom >= 0 && r.top <= vh * margin;
+    };
+
+    let raf1 = 0;
+    let raf2 = 0;
     let observer = null;
-    let onScrollCheck = null;
+    let scrollRaf = 0;
+    let onViewportChange = null;
 
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(
@@ -116,36 +131,66 @@ export function useScrollReveal() {
         }
       );
 
-      revealTargets.forEach((el) => {
-        if (!el.classList.contains('is-visible') && !initialInView.includes(el)) {
-          observer.observe(el);
-        }
+      // Wait double-RAF so initial mount scrollTo / hash positioning has settled cleanly
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          const initialBatch = [];
+          revealTargets.forEach((el) => {
+            if (el.dataset.dvRevealed === '1') {
+              markRevealed(el);
+            } else if (isInViewport(el, 0.95)) {
+              initialBatch.push(el);
+            } else {
+              observer.observe(el);
+            }
+          });
+
+          if (initialBatch.length) {
+            revealBatch(initialBatch);
+          }
+        });
       });
 
-      onScrollCheck = () => {
-        const curVh = window.innerHeight || document.documentElement.clientHeight;
+      // Fallback check on both scroll down & scroll up + resize for fast programmatic jumps
+      const checkVisibleTargets = () => {
+        scrollRaf = 0;
         const batch = [];
         revealTargets.forEach((el) => {
-          if (el.classList.contains('is-visible') || initialInView.includes(el)) return;
-          const r = el.getBoundingClientRect();
-          if (r.top <= curVh * 0.96) {
+          if (el.dataset.dvRevealed === '1') return;
+          if (isInViewport(el, 0.96)) {
             batch.push(el);
             observer.unobserve(el);
           }
         });
         if (batch.length) revealBatch(batch);
       };
-      window.addEventListener('scroll', onScrollCheck, { passive: true });
+
+      onViewportChange = () => {
+        if (!scrollRaf) {
+          scrollRaf = window.requestAnimationFrame(checkVisibleTargets);
+        }
+      };
+
+      window.addEventListener('scroll', onViewportChange, { passive: true });
+      window.addEventListener('resize', onViewportChange, { passive: true });
+
+      // Secondary check after hash-scroll delay (useDocumentBody waits ~60ms on hash links)
+      timers.push(window.setTimeout(checkVisibleTargets, 140));
     } else {
-      revealTargets.forEach((el) => el.classList.add('is-visible'));
+      revealTargets.forEach(markRevealed);
     }
 
     return () => {
       if (raf1) window.cancelAnimationFrame(raf1);
       if (raf2) window.cancelAnimationFrame(raf2);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       timers.forEach((id) => window.clearTimeout(id));
       if (observer) observer.disconnect();
-      if (onScrollCheck) window.removeEventListener('scroll', onScrollCheck);
+      if (classGuard) classGuard.disconnect();
+      if (onViewportChange) {
+        window.removeEventListener('scroll', onViewportChange);
+        window.removeEventListener('resize', onViewportChange);
+      }
     };
   }, [pathname]);
 }

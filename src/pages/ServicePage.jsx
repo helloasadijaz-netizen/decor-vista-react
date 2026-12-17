@@ -173,8 +173,13 @@ export function ServicePage() {
       rafId = requestAnimationFrame(tick);
     };
 
-    const rect = content.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+    const checkVisible = () => {
+      const rect = content.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      return rect.top < vh * 0.94 && rect.bottom > 0;
+    };
+
+    if (checkVisible()) {
       timerId = setTimeout(run, 160);
     } else if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(
@@ -193,10 +198,20 @@ export function ServicePage() {
       run();
     }
 
+    const onScrollCheck = () => {
+      if (!started && checkVisible()) {
+        run();
+        if (observer) observer.disconnect();
+      }
+    };
+
+    window.addEventListener('scroll', onScrollCheck, { passive: true });
+
     return () => {
       if (timerId) clearTimeout(timerId);
       if (rafId) cancelAnimationFrame(rafId);
       if (observer) observer.disconnect();
+      window.removeEventListener('scroll', onScrollCheck);
     };
   }, []);
 
