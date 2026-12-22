@@ -148,13 +148,13 @@ export function DesignStoriesSection() {
   const sidePair = SIDE_IMAGES_BY_SLIDE[currentIndex];
 
   return (
-    <section id="design-stories" className="section design-stories">
+    <section id="decor-stories" className="section decor-stories">
       <div className="container">
-        <div className="design-stories-section-title-wrapper">
-          <div className="design-stories-section-title-single">
+        <div className="decor-stories-section-title-wrapper">
+          <div className="decor-stories-section-title-single">
             <h2 className="section-title reveal-fade-up">THE HoME DESIGN YoU ALWAYS IMAGINE</h2>
           </div>
-          <div className="design-stories-description-wrapper">
+          <div className="decor-stories-description-wrapper">
             <p className="section-description large-text reveal-fade-up">
               The room was accented with tasteful artwork adorning the walls, creating a harmonious blend of
               elegance and homeliness.
@@ -162,28 +162,28 @@ export function DesignStoriesSection() {
           </div>
         </div>
 
-        <div className="design-stories-content reveal-fade-up">
-          <div className="design-stories-slider w-slider">
-            <div className="design-stories-slider-mask w-slider-mask">
-              <div className="design-stories-single">
-                <div className="design-stories-flex">
-                  <div className="design-stories-card-single design-stories-side-card">
+        <div className="decor-stories-content reveal-fade-up">
+          <div className="decor-stories-slider">
+            <div className="decor-stories-slider-mask">
+              <div className="decor-stories-single">
+                <div className="decor-stories-flex">
+                  <div className="decor-stories-card decor-stories-side-card">
                     <img
                       src={sidePair.leftDesktop}
                       loading="eager"
                       alt="Design Stories"
-                      className="design-stories-card-image desktop"
+                      className="decor-stories-card-image desktop"
                     />
                     <img
                       src={sidePair.leftMobile}
                       loading="eager"
                       alt="Stories Image"
-                      className="design-stories-card-image mobile"
+                      className="decor-stories-card-image mobile"
                     />
                   </div>
 
                   <div
-                    className="design-stories-card-single active"
+                    className="decor-stories-card active"
                     onTouchStart={(e) => {
                       touchStartXRef.current = e.changedTouches[0].screenX;
                     }}
@@ -193,28 +193,28 @@ export function DesignStoriesSection() {
                       else if (endX > touchStartXRef.current + 40) handlePrev();
                     }}
                   >
-                    <div className="design-stories-card-image-link-block w-inline-block">
+                    <div className="decor-stories-card-image-link">
                       {CENTER_SLIDES.map((slide, idx) => (
                         <div
                           key={slide.src}
                           ref={(el) => {
                             slideRefs.current[idx] = el;
                           }}
-                          className={`design-stories-center-slide${idx === 0 ? ' is-active' : ''}`}
+                          className={`decor-stories-center-slide${idx === 0 ? ' is-active' : ''}`}
                           data-slide-index={idx}
                         >
                           <img
                             src={slide.src}
                             loading="eager"
                             alt={slide.alt}
-                            className="design-stories-card-image"
+                            className="decor-stories-card-image"
                           />
                         </div>
                       ))}
                     </div>
                     <button
                       type="button"
-                      className="design-stories-card-link-block w-inline-block"
+                      className="decor-stories-card-link"
                       aria-label="Next design story"
                       onClick={handleNext}
                     >
@@ -222,23 +222,23 @@ export function DesignStoriesSection() {
                         src="/assets/images/69424f079103c6cf1792a6c9_Design%20Stories%20Card%20Link%20Block%20Arrow.svg"
                         loading="eager"
                         alt="Next"
-                        className="design-stories-card-link-block-arrow"
+                        className="decor-stories-card-link-arrow"
                       />
                     </button>
                   </div>
 
-                  <div className="design-stories-card-single design-stories-side-card">
+                  <div className="decor-stories-card decor-stories-side-card">
                     <img
                       src={sidePair.rightDesktop}
                       loading="eager"
                       alt="Design Stories"
-                      className="design-stories-card-image desktop"
+                      className="decor-stories-card-image desktop"
                     />
                     <img
                       src={sidePair.rightMobile}
                       loading="eager"
                       alt="Stories Image"
-                      className="design-stories-card-image mobile"
+                      className="decor-stories-card-image mobile"
                     />
                   </div>
                 </div>
@@ -246,7 +246,7 @@ export function DesignStoriesSection() {
             </div>
 
             <div
-              className="design-stories-slider-arrow left w-slider-arrow-left"
+              className="decor-stories-slider-arrow left"
               role="button"
               tabIndex={0}
               aria-label="Previous design story"
@@ -257,12 +257,12 @@ export function DesignStoriesSection() {
                 src="/assets/images/6942507fbe43325fe08c2643_Design%20Stories%20Slider%20Arrow%20Icon1.svg"
                 loading="lazy"
                 alt="Arrow "
-                className="design-stories-slider-arrow-icon"
+                className="decor-stories-slider-arrow-icon"
               />
             </div>
 
             <div
-              className="design-stories-slider-arrow right w-slider-arrow-right"
+              className="decor-stories-slider-arrow right"
               role="button"
               tabIndex={0}
               aria-label="Next design story"
@@ -273,17 +273,17 @@ export function DesignStoriesSection() {
                 src="/assets/images/6942507ffd6a20c1a6ec6b3f_Design%20Stories%20Slider%20Arrow%20Icon2.svg"
                 loading="lazy"
                 alt="Arrow "
-                className="design-stories-slider-arrow-icon"
+                className="decor-stories-slider-arrow-icon"
               />
             </div>
 
-            <div className="design-stories-slider-nav w-slider-nav w-slider-nav-invert w-round">
+            <div className="decor-stories-slider-nav">
               {CENTER_SLIDES.map((_, i) => {
                 const isActive = i === currentIndex;
                 return (
                   <div
                     key={i}
-                    className={`w-slider-dot${isActive ? ' w-active' : ''}`}
+                    className={`decor-stories-dot${isActive ? ' is-active' : ''}`}
                     role="button"
                     tabIndex={0}
                     aria-label={`Show slide ${i + 1} of ${total}`}

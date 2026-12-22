@@ -7,6 +7,8 @@ export function Footer() {
   const isService = pathname === '/service' || pathname === '/services';
   const isBlog = pathname === '/blog' || pathname === '/blogs';
 
+  const hasCtaSection = isHome || isAbout || isService;
+
   const scrollToTop = (e) => {
     if (!isHome) return;
     e.preventDefault();
@@ -14,7 +16,7 @@ export function Footer() {
   };
 
   const scrollToCta = (e) => {
-    if (isBlog) return;
+    if (!hasCtaSection) return;
     const cta = document.getElementById('cta');
     if (cta) {
       e.preventDefault();
@@ -172,47 +174,35 @@ export function Footer() {
                     </div>
                     <ul role="list" className="footer-menu-list">
                       <li className="footer-menu-list-item">
-                        <a
-                          href="https://greeninterior.webflow.io/blog/the-art-of-kitchen-arrangement"
-                          className="footer-menu-text-link"
-                        >
+                        <span className="footer-menu-text-link dv-menu-link-static" aria-disabled="true">
                           Blog Details
-                        </a>
+                        </span>
                       </li>
                       <li className="footer-menu-list-item">
-                        <a
-                          href="https://greeninterior.webflow.io/projects/new-in-rochester-silverware"
-                          className="footer-menu-text-link"
-                        >
+                        <span className="footer-menu-text-link dv-menu-link-static" aria-disabled="true">
                           Project Details
-                        </a>
+                        </span>
                       </li>
                       <li className="footer-menu-list-item">
-                        <a
-                          href="https://greeninterior.webflow.io/pricing/starter-package"
-                          className="footer-menu-text-link"
-                        >
+                        <span className="footer-menu-text-link dv-menu-link-static" aria-disabled="true">
                           Pricing Details
-                        </a>
+                        </span>
                       </li>
                       <li className="footer-menu-list-item">
-                        {isBlog ? (
-                          <Link to="/#cta" className="footer-menu-text-link">
-                            Contact Us
-                          </Link>
-                        ) : (
+                        {hasCtaSection ? (
                           <a href="#cta" className="footer-menu-text-link" onClick={scrollToCta}>
                             Contact Us
                           </a>
+                        ) : (
+                          <Link to="/#cta" className="footer-menu-text-link">
+                            Contact Us
+                          </Link>
                         )}
                       </li>
                       <li className="footer-menu-list-item">
-                        <a
-                          href="https://greeninterior.webflow.io/product/luma-comfort-chair"
-                          className="footer-menu-text-link"
-                        >
+                        <span className="footer-menu-text-link dv-menu-link-static" aria-disabled="true">
                           Shop Details
-                        </a>
+                        </span>
                       </li>
                     </ul>
                   </div>
@@ -257,16 +247,7 @@ export function Footer() {
                   >
                     Decor Vista
                   </Link>
-                  . Powered by{' '}
-                  <a
-                    href="https://webflow.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="footer-details-text-link"
-                  >
-                    Webflow
-                  </a>
-                  .
+                  . All rights reserved.
                 </div>
               </div>
             </div>

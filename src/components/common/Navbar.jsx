@@ -110,10 +110,11 @@ export function Navbar() {
     }
   };
 
-  const getCtaHref = () => (isBlog ? '/#cta' : '#cta');
+  const hasCtaSection = isHome || isAbout || isService;
+  const getCtaHref = () => (hasCtaSection ? '#cta' : '/#cta');
 
   const handleContactClick = (e) => {
-    if (isBlog) return; // Let Link/navigate take us to /#cta cleanly
+    if (!hasCtaSection) return; // Let Link navigate cleanly back to Home #cta
     scrollToHash('#cta', e);
   };
 
@@ -298,43 +299,27 @@ export function Navbar() {
                         </div>
                         <ul role="list" className="dropdown-menu-list">
                           <li className="dropdown-menu-list-item">
-                            <a
-                              href="https://greeninterior.webflow.io/projects/new-in-rochester-silverware"
-                              className="dropdown-menu-text-link"
-                            >
+                            <span className="dropdown-menu-text-link dv-menu-link-static" aria-disabled="true">
                               Project Details
-                            </a>
+                            </span>
                           </li>
                           <li className="dropdown-menu-list-item">
-                            <a
-                              href="https://greeninterior.webflow.io/blog/the-art-of-kitchen-arrangement"
-                              className="dropdown-menu-text-link"
-                            >
+                            <span className="dropdown-menu-text-link dv-menu-link-static" aria-disabled="true">
                               Blog Details
-                            </a>
+                            </span>
                           </li>
                           <li className="dropdown-menu-list-item">
-                            <a
-                              href="https://greeninterior.webflow.io/pricing/starter-package"
-                              className="dropdown-menu-text-link"
-                            >
+                            <span className="dropdown-menu-text-link dv-menu-link-static" aria-disabled="true">
                               Pricing Details
-                            </a>
+                            </span>
                           </li>
                           <li className="dropdown-menu-list-item">
-                            <a
-                              href="https://greeninterior.webflow.io/product/luma-comfort-chair"
-                              className="dropdown-menu-text-link"
-                            >
+                            <span className="dropdown-menu-text-link dv-menu-link-static" aria-disabled="true">
                               Shop Details
-                            </a>
+                            </span>
                           </li>
                           <li className="dropdown-menu-list-item">
-                            {isBlog ? (
-                              <Link to="/#cta" className="dropdown-menu-text-link">
-                                Contact Us
-                              </Link>
-                            ) : (
+                            {hasCtaSection ? (
                               <a
                                 href={getCtaHref()}
                                 className="dropdown-menu-text-link"
@@ -342,6 +327,10 @@ export function Navbar() {
                               >
                                 Contact Us
                               </a>
+                            ) : (
+                              <Link to="/#cta" className="dropdown-menu-text-link">
+                                Contact Us
+                              </Link>
                             )}
                           </li>
                         </ul>
@@ -459,18 +448,8 @@ export function Navbar() {
               </div>
 
               <div className="primary-button-wrapper desktop">
-                {isBlog ? (
-                  <Link
-                    data-wf--primary-button--variant="base"
-                    to="/#cta"
-                    className="primary-button w-inline-block"
-                  >
-                    <div className="primary-button-text">Get in touch</div>
-                    <div className="primary-button-text abs">Get in touch</div>
-                  </Link>
-                ) : (
+                {hasCtaSection ? (
                   <a
-                    data-wf--primary-button--variant="base"
                     href="#cta"
                     className="primary-button w-inline-block"
                     onClick={handleContactClick}
@@ -478,6 +457,14 @@ export function Navbar() {
                     <div className="primary-button-text">Get in touch</div>
                     <div className="primary-button-text abs">Get in touch</div>
                   </a>
+                ) : (
+                  <Link
+                    to="/#cta"
+                    className="primary-button w-inline-block"
+                  >
+                    <div className="primary-button-text">Get in touch</div>
+                    <div className="primary-button-text abs">Get in touch</div>
+                  </Link>
                 )}
               </div>
 

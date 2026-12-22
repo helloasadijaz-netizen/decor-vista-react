@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 /**
- * Mirrors original Zenvira / Decor Vista scroll reveal choreography across React routes:
+ * Decor Vista scroll reveal choreography across React routes:
  * - Preserves .reveal-text, .reveal-fade-up, .reveal-card, .reveal-slide-left, .reveal-slide-right transforms
  * - Guards revealed elements with data-dv-revealed="1" + MutationObserver so React className updates
  *   (e.g., opening an FAQ accordion or filtering tabs) never wipe .is-visible
