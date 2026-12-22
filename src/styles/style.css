@@ -3536,7 +3536,7 @@ figure {
 }
 
 .section.not-found {
-  background-image: url("/assets/images/693447d5c8b3b1583ab8dcda_Not Found Bg.jpg");
+  background-image: url("/assets/images/693447d5c8b3b1583ab8dcda_Not Found Bg.webp");
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -3638,7 +3638,7 @@ figure {
 .banner-bg {
   z-index: 1;
   mix-blend-mode: overlay;
-  background-image: url("/assets/images/693019d8e901f72eea8f9300_Banner Image.png");
+  background-image: url("/assets/images/693019d8e901f72eea8f9300_Banner Image.webp");
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -6283,7 +6283,7 @@ figure {
 }
 
 .our-mission-image-left-content {
-  background-image: url("/assets/images/693ec79eea7c601f42a1980b_Our Mission Image Left Content Bg.jpg");
+  background-image: url("/assets/images/693ec79eea7c601f42a1980b_Our Mission Image Left Content Bg.webp");
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -13325,8 +13325,9 @@ a.services-card-title-link:hover,
   position: relative !important;
   width: 100% !important;
   height: 100vh !important;
-  min-height: 750px !important;
-  max-height: 860px !important;
+  height: 100svh !important;
+  min-height: 620px !important;
+  max-height: none !important;
   display: block !important;
   box-sizing: border-box !important;
 }
@@ -13343,7 +13344,7 @@ a.services-card-title-link:hover,
 .banner-bg {
   width: 100% !important;
   height: 100% !important;
-  background-image: url("/assets/images/693019d8e901f72eea8f9300_Banner Image.png") !important;
+  background-image: url("/assets/images/693019d8e901f72eea8f9300_Banner Image.webp") !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -16110,8 +16111,9 @@ h2.pricing-name {
   position: relative !important;
   width: 100% !important;
   height: 100vh !important;
-  min-height: 750px !important;
-  max-height: 860px !important;
+  height: 100svh !important;
+  min-height: 620px !important;
+  max-height: none !important;
   padding-top: 130px !important;
   padding-bottom: 64px !important;
   display: flex !important;
@@ -16145,7 +16147,7 @@ h2.pricing-name {
   z-index: 1 !important;
   width: 100% !important;
   height: 100% !important;
-  background-image: url("/assets/images/693019d8e901f72eea8f9300_Banner Image.png") !important;
+  background-image: url("/assets/images/693019d8e901f72eea8f9300_Banner Image.webp") !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -16391,8 +16393,10 @@ h2.pricing-name {
 
 @media screen and (max-width: 991px) {
   #hero.dv-hero-section .banner-content {
-    min-height: 640px !important;
-    height: 75vh !important;
+    min-height: 600px !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    max-height: none !important;
     padding-top: 120px !important;
     padding-bottom: 44px !important;
   }
@@ -16453,6 +16457,9 @@ h2.pricing-name {
 }
 
 @media screen and (max-width: 767px) {
+  #hero.dv-hero-section .banner-bg {
+    background-image: url("/assets/images/693019d8e901f72eea8f9300_Banner Image-sm.webp") !important;
+  }
   #hero.dv-hero-section .banner-title,
   #hero.dv-hero-section h1.banner-title {
     font-size: 58px !important;
@@ -16474,10 +16481,12 @@ h2.pricing-name {
 
 @media screen and (max-width: 479px) {
   #hero.dv-hero-section .banner-content {
-    min-height: 520px !important;
-    height: 70vh !important;
+    min-height: 540px !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    max-height: none !important;
     padding-top: 96px !important;
-    padding-bottom: 28px !important;
+    padding-bottom: 32px !important;
   }
   #hero.dv-hero-section .container.banner-container {
     padding-left: 16px !important;
@@ -16533,5 +16542,234 @@ h2.pricing-name {
     padding: 8px 16px !important;
     font-size: 14px !important;
     line-height: 16px !important;
+  }
+}
+
+/* ==========================================================================
+   FULL-VIEWPORT WIDTH & RESPONSIVE CONTAINER PROPORTIONS
+   Eliminates restrictive outer margins on large displays while preserving
+   typography, colors, cards, hover animations, and natural section heights.
+   ========================================================================== */
+html,
+body,
+.page-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.section {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 1280px) {
+  .container,
+  .container.inner-container,
+  .container._1400px,
+  .container.featured-projects,
+  .about-us-banner-container,
+  #hero.dv-hero-section .container.banner-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: clamp(28px, 3.4vw, 68px) !important;
+    padding-right: clamp(28px, 3.4vw, 68px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  .company-content {
+    max-width: 100% !important;
+  }
+
+  #decor-stories .decor-stories-card {
+    flex: 281 1 0%;
+    max-width: none;
+  }
+
+  #decor-stories .decor-stories-card.active {
+    flex: 694 1 0%;
+    max-width: none;
+    aspect-ratio: 694 / 451;
+  }
+
+  #decor-stories .decor-stories-card-image.desktop {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: inline-block;
+  }
+
+  #projects .featured-projects-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  #projects .featured-projects-card.one {
+    max-width: 45% !important;
+  }
+
+  #projects .featured-projects-card.two {
+    max-width: 42.5% !important;
+  }
+
+  #projects .featured-projects-card.three {
+    max-width: 35% !important;
+  }
+
+  #projects .featured-projects-card.four {
+    max-width: 51% !important;
+  }
+
+  #projects .featured-projects-image-wrapper.two {
+    max-width: 85% !important;
+  }
+
+  #projects .featured-projects-image-wrapper.three {
+    max-width: 86% !important;
+  }
+
+  #projects .featured-projects-image-wrapper.four {
+    max-width: 87% !important;
+  }
+
+  #portfolio .portfolio-left-content {
+    flex: 706 1 0%;
+    max-width: none;
+  }
+
+  #portfolio .portfolio-right-content {
+    flex: 558 1 0%;
+    max-width: none;
+  }
+
+  #portfolio .image-shape {
+    max-width: 31.02%;
+    height: auto;
+  }
+
+  #portfolio .portfolio-arrow-wrapper {
+    width: clamp(72px, 6.2vw, 118px);
+    max-width: none;
+    height: clamp(72px, 6.2vw, 118px);
+    right: clamp(36px, 3.6vw, 72px);
+  }
+
+  #services .services-typography-image-wrapper,
+  body.dv-service-page #our-services .services-typography-image-wrapper {
+    flex: 1 1 auto;
+    max-width: min(1040px, 68%);
+  }
+
+  #services .services-typography,
+  body.dv-service-page #our-services .services-typography {
+    flex: 1 1 auto;
+    max-width: 54%;
+  }
+
+  #services .services-image-wrapper,
+  body.dv-service-page #our-services .services-image-wrapper {
+    flex: 0 0 42%;
+    max-width: 450px;
+  }
+
+  #pricing .pricing-content {
+    max-width: 100% !important;
+  }
+
+  #blog .blog-post-image-wrapper {
+    height: auto !important;
+    aspect-ratio: 395 / 353 !important;
+  }
+
+  #faq .faq-wrapper {
+    flex: 1 1 auto !important;
+    max-width: min(960px, 60%) !important;
+  }
+
+  #cta .cta-main {
+    max-width: 100% !important;
+    padding-left: clamp(28px, 3.4vw, 68px) !important;
+    padding-right: clamp(28px, 3.4vw, 68px) !important;
+    box-sizing: border-box !important;
+  }
+
+  #cta .cta-card.card-one {
+    left: clamp(20px, 3.4vw, 68px);
+  }
+
+  #cta .cta-card.card-two {
+    right: clamp(20px, 3.4vw, 68px);
+  }
+
+  #cta .cta-card.card-three {
+    left: clamp(20px, 3.4vw, 68px);
+  }
+
+  #cta .cta-card.card-four {
+    right: clamp(20px, 3.4vw, 68px);
+  }
+
+  .footer-typography-content {
+    max-width: 100%;
+  }
+
+  .footer-menu-wrapper {
+    max-width: min(860px, 58%);
+  }
+
+  body.dv-about-page .about-core-values-card-wrapper,
+  body.dv-about-page .team-members-card-wrapper {
+    max-width: 100%;
+  }
+
+  body.dv-about-page .team-members-single {
+    flex: 1 1 0%;
+    max-width: none;
+  }
+}
+
+@media screen and (max-width: 1279px) {
+  .container,
+  .container.inner-container,
+  .container._1400px,
+  .container.featured-projects,
+  .about-us-banner-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .container,
+  .container.inner-container,
+  .container._1400px,
+  .container.featured-projects,
+  .about-us-banner-container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .container,
+  .container.inner-container,
+  .container._1400px,
+  .container.featured-projects,
+  .about-us-banner-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .section.not-found {
+    background-image: url("/assets/images/693447d5c8b3b1583ab8dcda_Not Found Bg-sm.webp");
   }
 }

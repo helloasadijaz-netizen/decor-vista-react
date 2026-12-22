@@ -4,28 +4,28 @@ const TESTIMONIAL_SLIDES = [
   {
     quote:
       '\u201cI\u2019VE BEEN WORKING WITH DECOR VISTA FOR THE PAST YEAR, AND THEY TRULY TRANSFORMED THE LOOK OF OUR HOME.\u201d',
-    authorImage: '/assets/images/69341b28882df952b8e3247c_Testimonial%20Author%20Image1.png',
+    authorImage: '/assets/images/69341b28882df952b8e3247c_Testimonial%20Author%20Image1.webp',
     authorName: 'Theodore Reilly',
     authorBio: 'Future Quality Agent',
   },
   {
     quote:
       '\u201cTHE TEAM\u2019S COMMITMENT TO OUR VISION WAS IMPRESSIVE, AND THE FINAL LIVING SPACE REFLECTS THAT ELEGANCE.\u201d',
-    authorImage: '/assets/images/69341b2872af76ad83ad0f23_Testimonial%20Author%20Image2.png',
+    authorImage: '/assets/images/69341b2872af76ad83ad0f23_Testimonial%20Author%20Image2.webp',
     authorName: 'Alex Carter',
     authorBio: 'Urban Planning Specialist',
   },
   {
     quote:
       '\u201cI WAS HESITANT ABOUT INTERIOR STYLING, BUT DECOR VISTA EXCEEDED EVERY EXPECTATION WE EVER HAD.\u201d',
-    authorImage: '/assets/images/69341b28348fa2070d111587_Testimonial%20Author%20Image3.png',
+    authorImage: '/assets/images/69341b28348fa2070d111587_Testimonial%20Author%20Image3.webp',
     authorName: 'Eleanor Ernser',
     authorBio: 'Creative Administrator',
   },
   {
     quote:
       '\u201cTHANKS TO THEIR EXPERTISE, WHAT SEEMED LIKE AN IMPOSSIBLE TRANSFORMATION BECAME A SEAMLESS JOURNEY.\u201d',
-    authorImage: '/assets/images/69341b285c4ea8320a0df552_Testimonial%20Author%20Image4.png',
+    authorImage: '/assets/images/69341b285c4ea8320a0df552_Testimonial%20Author%20Image4.webp',
     authorName: 'Theodore Reilly',
     authorBio: 'Future Quality Agent',
   },
@@ -117,6 +117,7 @@ export function TestimonialsSection() {
                         <img
                           src={slide.authorImage}
                           loading="lazy"
+                          decoding="async"
                           alt={slide.authorName}
                           className="testimonial-author-image"
                         />

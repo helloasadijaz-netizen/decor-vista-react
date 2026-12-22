@@ -3,13 +3,15 @@ import { Link } from 'react-router-dom';
 const RIGHT_PORTFOLIO_ITEMS = [
   {
     to: '/projects/cosy-layers',
-    image: '/assets/images/69413f2072998bd71dc52aa2_Home%20Project%20Image2.jpg',
+    image: '/assets/images/69413f2072998bd71dc52aa2_Home%20Project%20Image2.webp',
+    smImage: '/assets/images/69413f2072998bd71dc52aa2_Home%20Project%20Image2-sm.webp',
     alt: 'Cosy Layers',
     title: 'Cosy Layers',
   },
   {
     to: '/projects/creating-stories-space',
-    image: '/assets/images/69413ee96ed9125c3487739d_Home%20Project%20Image1.jpg',
+    image: '/assets/images/69413ee96ed9125c3487739d_Home%20Project%20Image1.webp',
+    smImage: '/assets/images/69413ee96ed9125c3487739d_Home%20Project%20Image1-sm.webp',
     alt: 'Creating stories Space',
     title: 'Creating stories Space',
   },
@@ -45,8 +47,11 @@ export function PortfolioShowcaseSection() {
                       className="portfolio-image-wrapper w-inline-block"
                     >
                       <img
-                        src="/assets/images/69413f3c7c447b3684c361dc_Home%20Project%20Image3.png"
-                        loading="eager"
+                        src="/assets/images/69413f3c7c447b3684c361dc_Home%20Project%20Image3.webp"
+                        srcSet="/assets/images/69413f3c7c447b3684c361dc_Home%20Project%20Image3-sm.webp 420w, /assets/images/69413f3c7c447b3684c361dc_Home%20Project%20Image3.webp 706w"
+                        sizes="(max-width: 767px) 92vw, 55vw"
+                        loading="lazy"
+                        decoding="async"
                         alt="New in Rochester Silverware"
                         className="portfolio-image left"
                       />
@@ -92,7 +97,10 @@ export function PortfolioShowcaseSection() {
                       >
                         <img
                           src={item.image}
-                          loading="eager"
+                          srcSet={`${item.smImage} 420w, ${item.image} 558w`}
+                          sizes="(max-width: 767px) 92vw, 44vw"
+                          loading="lazy"
+                          decoding="async"
                           alt={item.alt}
                           className="portfolio-image right"
                         />

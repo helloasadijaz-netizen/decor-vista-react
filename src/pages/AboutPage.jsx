@@ -169,22 +169,22 @@ const FOCUS_CARDS = [
 
 const TEAM_MEMBERS = [
   {
-    image: '/assets/images/about/Team-Member-1.jpg',
+    image: '/assets/images/about/Team-Member-1.webp',
     name: 'Lucas Bennett',
     role: 'Project Manager',
   },
   {
-    image: '/assets/images/about/Team-Member-2.jpg',
+    image: '/assets/images/about/Team-Member-2.webp',
     name: 'Owen Carter',
     role: 'Styling & Materials Specialist',
   },
   {
-    image: '/assets/images/about/Team-Member-3.jpg',
+    image: '/assets/images/about/Team-Member-3.webp',
     name: 'Daniel Brooks',
     role: 'Senior Interior Designer',
   },
   {
-    image: '/assets/images/about/Team-Member-4.jpg',
+    image: '/assets/images/about/Team-Member-4.webp',
     name: 'Hannah Collins',
     role: 'Interior Designer',
   },
@@ -408,20 +408,23 @@ export function AboutPage() {
                     <div className="about-us-banner-author-wrapper reveal-fade-up is-visible">
                       <div className="about-us-banner-author-single">
                         <img
-                          src="/assets/images/69341b28882df952b8e3247c_Testimonial%20Author%20Image1.png"
+                          src="/assets/images/69341b28882df952b8e3247c_Testimonial%20Author%20Image1.webp"
                           loading="eager"
+                          decoding="async"
                           alt="Decor Vista client avatar"
                           className="about-us-banner-author-image _1st"
                         />
                         <img
-                          src="/assets/images/69341b2872af76ad83ad0f23_Testimonial%20Author%20Image2.png"
+                          src="/assets/images/69341b2872af76ad83ad0f23_Testimonial%20Author%20Image2.webp"
                           loading="eager"
+                          decoding="async"
                           alt="Decor Vista client avatar"
                           className="about-us-banner-author-image"
                         />
                         <img
-                          src="/assets/images/69341b28348fa2070d111587_Testimonial%20Author%20Image3.png"
+                          src="/assets/images/69341b28348fa2070d111587_Testimonial%20Author%20Image3.webp"
                           loading="eager"
+                          decoding="async"
                           alt="Decor Vista client avatar"
                           className="about-us-banner-author-image"
                         />
@@ -450,8 +453,11 @@ export function AboutPage() {
 
               <div className={`about-us-banner-image-wrap${heroRevealed ? ' is-revealed' : ''}`}>
                 <img
-                  src="/assets/images/about/About-Banner-Image.jpg"
+                  src="/assets/images/about/About-Banner-Image.webp"
+                  srcSet="/assets/images/about/About-Banner-Image-sm.webp 420w, /assets/images/about/About-Banner-Image.webp 692w"
+                  sizes="(max-width: 991px) 95vw, 50vw"
                   loading="eager"
+                  decoding="async"
                   alt="Sunlit modern dining room interior by Decor Vista"
                   className="about-us-banner-image"
                 />
@@ -504,16 +510,18 @@ export function AboutPage() {
                   <div className="our-mission-location">Modern Loft, New York</div>
                   <div className="our-mission-card-price">Curated Residence</div>
                   <img
-                    src="/assets/images/about/Our-Mission-Card-Image.jpg"
+                    src="/assets/images/about/Our-Mission-Card-Image.webp"
                     loading="lazy"
+                    decoding="async"
                     alt="Minimalist studio dining corner"
                     className="our-mission-card-image"
                   />
                 </div>
               </div>
               <img
-                src="/assets/images/about/Our-Mission-Image.jpg"
+                src="/assets/images/about/Our-Mission-Image.webp"
                 loading="lazy"
+                decoding="async"
                 alt="Architectural space planning session"
                 className="our-mission-image"
               />
@@ -674,26 +682,30 @@ export function AboutPage() {
                   />
                   <div className="impact-value-image-wrapper">
                     <img
-                      src="/assets/images/69341b28882df952b8e3247c_Testimonial%20Author%20Image1.png"
+                      src="/assets/images/69341b28882df952b8e3247c_Testimonial%20Author%20Image1.webp"
                       loading="lazy"
+                      decoding="async"
                       alt="Client portrait"
                       className="impact-value-image ml0"
                     />
                     <img
-                      src="/assets/images/69341b2872af76ad83ad0f23_Testimonial%20Author%20Image2.png"
+                      src="/assets/images/69341b2872af76ad83ad0f23_Testimonial%20Author%20Image2.webp"
                       loading="lazy"
+                      decoding="async"
                       alt="Client portrait"
                       className="impact-value-image"
                     />
                     <img
-                      src="/assets/images/69341b28348fa2070d111587_Testimonial%20Author%20Image3.png"
+                      src="/assets/images/69341b28348fa2070d111587_Testimonial%20Author%20Image3.webp"
                       loading="lazy"
+                      decoding="async"
                       alt="Client portrait"
                       className="impact-value-image"
                     />
                     <img
-                      src="/assets/images/69341b285c4ea8320a0df552_Testimonial%20Author%20Image4.png"
+                      src="/assets/images/69341b285c4ea8320a0df552_Testimonial%20Author%20Image4.webp"
                       loading="lazy"
+                      decoding="async"
                       alt="Client portrait"
                       className="impact-value-image"
                     />
@@ -761,8 +773,9 @@ export function AboutPage() {
               id="dv-focus-photo-frame"
             >
               <img
-                src="/assets/images/about/Focus-Image.jpg"
+                src="/assets/images/about/Focus-Image.webp"
                 loading="lazy"
+                decoding="async"
                 alt="Decor Vista studio collaboration over floor plans"
                 className="focus-image"
               />

@@ -8,23 +8,23 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const TICKER_IMAGES = [
   {
-    src: '/assets/images/service/Service-Banner-Ticker-1.jpg',
+    src: '/assets/images/service/Service-Banner-Ticker-1.webp',
     alt: 'Sculpted plaster lounge designed by Decor Vista',
   },
   {
-    src: '/assets/images/service/Service-Banner-Ticker-2.jpg',
+    src: '/assets/images/service/Service-Banner-Ticker-2.webp',
     alt: 'Curved color-blocked reading nook interior',
   },
   {
-    src: '/assets/images/service/Service-Banner-Ticker-3.jpg',
+    src: '/assets/images/service/Service-Banner-Ticker-3.webp',
     alt: 'Warm timber sunroom with sculptural chair',
   },
   {
-    src: '/assets/images/service/Service-Banner-Ticker-4.jpg',
+    src: '/assets/images/service/Service-Banner-Ticker-4.webp',
     alt: 'Sunlit courtyard foliage and natural stone wall',
   },
   {
-    src: '/assets/images/service/Service-Banner-Ticker-5.jpg',
+    src: '/assets/images/service/Service-Banner-Ticker-5.webp',
     alt: 'Bespoke bedroom palette and soft drapery',
   },
 ];
@@ -44,7 +44,7 @@ const SERVICE_ITEMS = [
       'Tailored private homes and apartments designed around natural daylight, tactile finishes, and serene everyday flow.',
     featuresClass: 'services-features-wrapper',
     features: ['Apartment', 'Villa', 'Modern Homes', 'Renovation', 'Custom Furniture', 'Minimal Design'],
-    image: '/assets/images/6942850b46da3c29bafaaeac_Services%20Image4.jpg',
+    image: '/assets/images/6942850b46da3c29bafaaeac_Services%20Image4.webp',
     alt: 'Residential Interiors living space',
   },
   {
@@ -54,7 +54,7 @@ const SERVICE_ITEMS = [
       'Studios, retail environments, and hospitality venues crafted to express brand identity while elevating flow and acoustic comfort.',
     featuresClass: 'services-features-wrapper two',
     features: ['Offices', 'Caf\u00e9s', 'Restaurants', 'Retail Stores', 'Co-working', 'Studios'],
-    image: '/assets/images/69428508d75e26a12bee9458_Services%20Image3.jpg',
+    image: '/assets/images/69428508d75e26a12bee9458_Services%20Image3.webp',
     alt: 'Commercial Spaces interior',
   },
   {
@@ -64,7 +64,7 @@ const SERVICE_ITEMS = [
       'Reimagining existing layouts with thoughtful spatial reconfiguration, updated material palettes, and dependable build supervision.',
     featuresClass: 'services-features-wrapper',
     features: ['Remodeling', 'Extensions', 'Upgrades', 'Material Selection', 'Space Planning', 'Lighting Design'],
-    image: '/assets/images/69428504f5e1b2e4328d5e32_Services%20Image2.jpg',
+    image: '/assets/images/69428504f5e1b2e4328d5e32_Services%20Image2.webp',
     alt: 'Renovation & Remodeling planning table',
   },
   {
@@ -74,7 +74,7 @@ const SERVICE_ITEMS = [
       'Curated furnishings, bespoke millwork, lighting fixtures, and artful finishing layers that unite a room with lasting warmth.',
     featuresClass: 'services-features-wrapper four',
     features: ['Furniture Design', 'Lighting', 'Color Palette', 'Decor', 'Art', 'Styling'],
-    image: '/assets/images/694284e9882e925d4566145b_Services%20Image1.jpg',
+    image: '/assets/images/694284e9882e925d4566145b_Services%20Image1.webp',
     alt: 'Furniture & Styling composition',
   },
 ];
@@ -298,6 +298,7 @@ export function ServicePage() {
                         <img
                           src={img.src}
                           loading={trackIdx === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
                           aria-hidden={trackIdx === 1 ? 'true' : undefined}
                           alt={img.alt}
                           className="service-banner-ticker-image"
@@ -353,8 +354,11 @@ export function ServicePage() {
                   className={`our-expertise-image-wrapper mb24${revealedImages.expertise1 ? ' is-revealed' : ''}`}
                 >
                   <img
-                    src="/assets/images/service/Our-Expertise-1.jpg"
+                    src="/assets/images/service/Our-Expertise-1.webp"
+                    srcSet="/assets/images/service/Our-Expertise-1-sm.webp 420w, /assets/images/service/Our-Expertise-1.webp 644w"
+                    sizes="(max-width: 767px) 92vw, 48vw"
                     loading="lazy"
+                    decoding="async"
                     alt="Curved accent armchair beside tall sheer curtains"
                     className="our-expertise-image"
                   />
@@ -396,8 +400,11 @@ export function ServicePage() {
                   className={`our-expertise-image-wrapper${revealedImages.expertise2 ? ' is-revealed' : ''}`}
                 >
                   <img
-                    src="/assets/images/service/Our-Expertise-2.jpg"
+                    src="/assets/images/service/Our-Expertise-2.webp"
+                    srcSet="/assets/images/service/Our-Expertise-2-sm.webp 420w, /assets/images/service/Our-Expertise-2.webp 644w"
+                    sizes="(max-width: 767px) 92vw, 48vw"
                     loading="lazy"
+                    decoding="async"
                     alt="Sunlit lounge chair and textured wool rug"
                     className="our-expertise-image"
                   />
@@ -448,6 +455,7 @@ export function ServicePage() {
                     <img
                       src={service.image}
                       loading="lazy"
+                      decoding="async"
                       alt={service.alt}
                       className="services-image"
                     />
@@ -481,8 +489,11 @@ export function ServicePage() {
               className={`work-card-image-wrapper${revealedImages.work ? ' is-revealed' : ''}`}
             >
               <img
-                src="/assets/images/service/Work-Card-Image.jpg"
+                src="/assets/images/service/Work-Card-Image.webp"
+                srcSet="/assets/images/service/Work-Card-Image-sm.webp 420w, /assets/images/service/Work-Card-Image.webp 843w"
+                sizes="(max-width: 991px) 92vw, 55vw"
                 loading="lazy"
+                decoding="async"
                 alt="Architectural interior hallway with natural light"
                 className="work-card-image"
               />

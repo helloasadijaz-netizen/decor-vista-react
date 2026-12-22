@@ -2,37 +2,40 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 const CENTER_SLIDES = [
   {
-    src: '/assets/images/6943fa42609a794955d4a8a7_Design%20Stories%20Card%20Single%20Image3.jpg',
+    src: '/assets/images/6943fa42609a794955d4a8a7_Design%20Stories%20Card%20Single%20Image3.webp',
+    smSrc: '/assets/images/6943fa42609a794955d4a8a7_Design%20Stories%20Card%20Single%20Image3-sm.webp',
     alt: 'Design Stories Image',
   },
   {
-    src: '/assets/images/6943fa423cf13a7463296f88_Design%20Stories%20Card%20Single%20Image2.jpg',
+    src: '/assets/images/6943fa423cf13a7463296f88_Design%20Stories%20Card%20Single%20Image2.webp',
+    smSrc: '/assets/images/6943fa423cf13a7463296f88_Design%20Stories%20Card%20Single%20Image2-sm.webp',
     alt: 'Design Stories',
   },
   {
-    src: '/assets/images/69424e0787e9b49a83c46874_Design%20Stories%20Card%20Image2.jpg',
+    src: '/assets/images/69424e0787e9b49a83c46874_Design%20Stories%20Card%20Image2.webp',
+    smSrc: '/assets/images/69424e0787e9b49a83c46874_Design%20Stories%20Card%20Image2-sm.webp',
     alt: 'Design Stories Card Image',
   },
 ];
 
 const SIDE_IMAGES_BY_SLIDE = [
   {
-    leftDesktop: '/assets/images/6943fa425a46ea52c873357f_Design%20Stories%20Card%20Image%20left%20img1.png',
-    leftMobile: '/assets/images/69517cadb4c295126dcf1ca1_Stories%20Image1.jpg',
-    rightDesktop: '/assets/images/6943fa42da4116437028a2e0_Design%20Stories%20Card%20Image%20Right%20img3.png',
-    rightMobile: '/assets/images/69517cade0f01b0b9c8af801_Stories%20Image2.jpg',
+    leftDesktop: '/assets/images/6943fa425a46ea52c873357f_Design%20Stories%20Card%20Image%20left%20img1.webp',
+    leftMobile: '/assets/images/69517cadb4c295126dcf1ca1_Stories%20Image1.webp',
+    rightDesktop: '/assets/images/6943fa42da4116437028a2e0_Design%20Stories%20Card%20Image%20Right%20img3.webp',
+    rightMobile: '/assets/images/69517cade0f01b0b9c8af801_Stories%20Image2.webp',
   },
   {
-    leftDesktop: '/assets/images/6943fa423f0099507bcd0f48_Design%20Stories%20Card%20Image%20left%20img2.png',
-    leftMobile: '/assets/images/69517cad3c9d2dc640ec6a45_Stories%20Image3.jpg',
-    rightDesktop: '/assets/images/6943fa42bb6f25cb44457bcf_Design%20Stories%20Card%20Image%20Right%20img2.png',
-    rightMobile: '/assets/images/69517cadb4c295126dcf1ca1_Stories%20Image1.jpg',
+    leftDesktop: '/assets/images/6943fa423f0099507bcd0f48_Design%20Stories%20Card%20Image%20left%20img2.webp',
+    leftMobile: '/assets/images/69517cad3c9d2dc640ec6a45_Stories%20Image3.webp',
+    rightDesktop: '/assets/images/6943fa42bb6f25cb44457bcf_Design%20Stories%20Card%20Image%20Right%20img2.webp',
+    rightMobile: '/assets/images/69517cadb4c295126dcf1ca1_Stories%20Image1.webp',
   },
   {
-    leftDesktop: '/assets/images/69424e079779976628675bae_Design%20Stories%20Card%20Image1.png',
-    leftMobile: '/assets/images/69517cade0f01b0b9c8af801_Stories%20Image2.jpg',
-    rightDesktop: '/assets/images/69424e07dcfd42b29ee990f4_Design%20Stories%20Card%20Image3.png',
-    rightMobile: '/assets/images/69517cad3c9d2dc640ec6a45_Stories%20Image3.jpg',
+    leftDesktop: '/assets/images/69424e079779976628675bae_Design%20Stories%20Card%20Image1.webp',
+    leftMobile: '/assets/images/69517cade0f01b0b9c8af801_Stories%20Image2.webp',
+    rightDesktop: '/assets/images/69424e07dcfd42b29ee990f4_Design%20Stories%20Card%20Image3.webp',
+    rightMobile: '/assets/images/69517cad3c9d2dc640ec6a45_Stories%20Image3.webp',
   },
 ];
 
@@ -170,13 +173,15 @@ export function DesignStoriesSection() {
                   <div className="decor-stories-card decor-stories-side-card">
                     <img
                       src={sidePair.leftDesktop}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       alt="Design Stories"
                       className="decor-stories-card-image desktop"
                     />
                     <img
                       src={sidePair.leftMobile}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       alt="Stories Image"
                       className="decor-stories-card-image mobile"
                     />
@@ -205,7 +210,10 @@ export function DesignStoriesSection() {
                         >
                           <img
                             src={slide.src}
-                            loading="eager"
+                            srcSet={`${slide.smSrc} 420w, ${slide.src} 694w`}
+                            sizes="(max-width: 767px) 75vw, 50vw"
+                            loading="lazy"
+                            decoding="async"
                             alt={slide.alt}
                             className="decor-stories-card-image"
                           />
@@ -220,7 +228,8 @@ export function DesignStoriesSection() {
                     >
                       <img
                         src="/assets/images/69424f079103c6cf1792a6c9_Design%20Stories%20Card%20Link%20Block%20Arrow.svg"
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
                         alt="Next"
                         className="decor-stories-card-link-arrow"
                       />
@@ -230,13 +239,15 @@ export function DesignStoriesSection() {
                   <div className="decor-stories-card decor-stories-side-card">
                     <img
                       src={sidePair.rightDesktop}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       alt="Design Stories"
                       className="decor-stories-card-image desktop"
                     />
                     <img
                       src={sidePair.rightMobile}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       alt="Stories Image"
                       className="decor-stories-card-image mobile"
                     />

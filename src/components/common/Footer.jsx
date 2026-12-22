@@ -37,8 +37,9 @@ export function Footer() {
                     <a href="#hero" className="footer-logo-wrapper w-inline-block" onClick={scrollToTop}>
                       <div className="decor-vista-brand-lockup footer-lockup">
                         <img
-                          src="/assets/logo/logo-white.png"
+                          src="/assets/logo/logo-white.webp"
                           loading="lazy"
+                          decoding="async"
                           alt="Decor Vista"
                           className="footer-logo-image decor-vista-footer-logo"
                         />
@@ -49,8 +50,9 @@ export function Footer() {
                     <Link to="/" className="footer-logo-wrapper w-inline-block">
                       <div className="decor-vista-brand-lockup footer-lockup">
                         <img
-                          src="/assets/logo/logo-white.png"
+                          src="/assets/logo/logo-white.webp"
                           loading="lazy"
+                          decoding="async"
                           alt="Decor Vista"
                           className="footer-logo-image decor-vista-footer-logo"
                         />

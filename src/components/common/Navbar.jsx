@@ -136,8 +136,9 @@ export function Navbar() {
                   onClick={(e) => scrollToHash('#hero', e)}
                 >
                   <img
-                    src="/assets/logo.png"
+                    src="/assets/logo.webp"
                     loading="eager"
+                    decoding="async"
                     alt="Decor Vista"
                     className="navabr-logo-image decor-vista-nav-logo"
                   />
@@ -145,8 +146,9 @@ export function Navbar() {
               ) : (
                 <Link to="/" className="navabr-logo w-nav-brand" aria-label="Decor Vista">
                   <img
-                    src="/assets/logo.png"
+                    src="/assets/logo.webp"
                     loading="eager"
+                    decoding="async"
                     alt="Decor Vista"
                     className="navabr-logo-image decor-vista-nav-logo"
                   />

@@ -6,7 +6,7 @@ const SERVICES_LIST = [
     description:
       'We design refined, functional living spaces that blend comfort, light, and texture to create homes that truly reflect their owners.',
     features: ['Apartment', 'Villa', 'Modern Homes', 'Renovation', 'Custom Furniture', 'Minimal Design'],
-    image: '/assets/images/6942850b46da3c29bafaaeac_Services%20Image4.jpg',
+    image: '/assets/images/6942850b46da3c29bafaaeac_Services%20Image4.webp',
     alt: 'Design Stories',
   },
   {
@@ -16,7 +16,7 @@ const SERVICES_LIST = [
     description:
       'From workspaces to hospitality interiors, we build environments that inspire creativity, productivity, and connection through thoughtful spatial planning.',
     features: ['Offices', 'Caf\u00e9s', 'Restaurants', 'Retail Stores', 'Co-working', 'Studios'],
-    image: '/assets/images/69428508d75e26a12bee9458_Services%20Image3.jpg',
+    image: '/assets/images/69428508d75e26a12bee9458_Services%20Image3.webp',
     alt: 'Services Image',
   },
   {
@@ -26,7 +26,7 @@ const SERVICES_LIST = [
     description:
       'Transform your existing spaces with fresh concepts, curated materials, and modern craftsmanship that breathe new life into every corner.',
     features: ['Remodeling', 'Extensions', 'Upgrades', 'Material Selection', 'Space Planning', 'Lighting Design'],
-    image: '/assets/images/69428504f5e1b2e4328d5e32_Services%20Image2.jpg',
+    image: '/assets/images/69428504f5e1b2e4328d5e32_Services%20Image2.webp',
     alt: 'Services Image',
   },
   {
@@ -36,7 +36,7 @@ const SERVICES_LIST = [
     description:
       'We curate bespoke furniture, decor, and finishes that bring cohesion, personality, and warmth to every project.',
     features: ['Furniture Design', 'Lighting', 'Color Palette', 'Decor', 'Art', 'Styling'],
-    image: '/assets/images/694284e9882e925d4566145b_Services%20Image1.jpg',
+    image: '/assets/images/694284e9882e925d4566145b_Services%20Image1.webp',
     alt: 'Services Image',
   },
 ];
@@ -81,7 +81,7 @@ export function ServicesShowcaseSection() {
                   </div>
                 </div>
                 <a href="#" className="services-image-wrapper w-inline-block">
-                  <img src={service.image} loading="lazy" alt={service.alt} className="services-image" />
+                  <img src={service.image} loading="lazy" decoding="async" alt={service.alt} className="services-image" />
                 </a>
               </div>
             </div>

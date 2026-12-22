@@ -143,7 +143,7 @@ body.dv-about-page .our-mission-counter-line {
 }
 
 body.dv-about-page .our-mission-image-left-content {
-  background-image: url("/assets/images/693ec79eea7c601f42a1980b_Our Mission Image Left Content Bg.jpg");
+  background-image: url("/assets/images/693ec79eea7c601f42a1980b_Our Mission Image Left Content Bg.webp");
 }
 
 body.dv-about-page .our-mission-card-image {
@@ -491,6 +491,9 @@ body.dv-about-page #cta .cta-form-button {
 }
 
 @media screen and (max-width: 767px) {
+  body.dv-about-page .our-mission-image-left-content {
+    background-image: url("/assets/images/693ec79eea7c601f42a1980b_Our Mission Image Left Content Bg-sm.webp");
+  }
   body.dv-about-page h1.about-us-banner-title {
     font-size: 60px;
     line-height: 66px;

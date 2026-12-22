@@ -9,7 +9,8 @@ const FEATURED_TOP_ROW = [
     imageWrapClass: 'featured-projects-image-wrapper w-inline-block',
     buttonWrapClass: 'featured-projects-card-button-wrapper one',
     to: '/projects/the-glass-atrium',
-    image: '/assets/images/69414b1359fc9bd1c5426ba2_Featured%20Projects%20Image4.jpg',
+    image: '/assets/images/69414b1359fc9bd1c5426ba2_Featured%20Projects%20Image4.webp',
+    smImage: '/assets/images/69414b1359fc9bd1c5426ba2_Featured%20Projects%20Image4-sm.webp',
     ariaLabel: 'image',
     label: 'The Glass Atrium',
   },
@@ -19,7 +20,7 @@ const FEATURED_TOP_ROW = [
     imageWrapClass: 'featured-projects-image-wrapper two w-inline-block',
     buttonWrapClass: 'featured-projects-card-button-wrapper two',
     to: '/projects/oak-ivory',
-    image: '/assets/images/69414b376b31e12290523000_Featured%20Projects%20Image3.jpg',
+    image: '/assets/images/69414b376b31e12290523000_Featured%20Projects%20Image3.webp',
     ariaLabel: 'image',
     label: 'Oak & Ivory',
   },
@@ -32,7 +33,7 @@ const FEATURED_BOTTOM_ROW = [
     imageWrapClass: 'featured-projects-image-wrapper three w-inline-block',
     buttonWrapClass: 'featured-projects-card-button-wrapper three',
     to: '/projects/the-terra-house',
-    image: '/assets/images/69414b535c04dce74adc071a_Featured%20Projects%20Image2.jpg',
+    image: '/assets/images/69414b535c04dce74adc071a_Featured%20Projects%20Image2.webp',
     ariaLabel: 'image',
     label: 'The Terra House',
   },
@@ -42,7 +43,8 @@ const FEATURED_BOTTOM_ROW = [
     imageWrapClass: 'featured-projects-image-wrapper four w-inline-block',
     buttonWrapClass: 'featured-projects-card-button-wrapper four',
     to: '/projects/the-framework-lab',
-    image: '/assets/images/69414b781fd9a548bc20f750_Featured%20Projects%20Image1.jpg',
+    image: '/assets/images/69414b781fd9a548bc20f750_Featured%20Projects%20Image1.webp',
+    smImage: '/assets/images/69414b781fd9a548bc20f750_Featured%20Projects%20Image1-sm.webp',
     ariaLabel: 'imgae',
     label: 'The Framework Lab',
   },
@@ -180,7 +182,10 @@ export function FeaturedProjectsSection() {
                                 <Link aria-label={card.ariaLabel} to={card.to} className={card.imageWrapClass}>
                                   <img
                                     src={card.image}
+                                    srcSet={card.smImage ? `${card.smImage} 420w, ${card.image} 557w` : undefined}
+                                    sizes={card.smImage ? '(max-width: 767px) 92vw, 45vw' : undefined}
                                     loading="lazy"
+                                    decoding="async"
                                     style={IDENTITY_TRANSFORM}
                                     alt=""
                                     className="featured-projects-image"

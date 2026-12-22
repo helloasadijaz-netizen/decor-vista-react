@@ -3,19 +3,19 @@ import { Link } from 'react-router-dom';
 const HOME_BLOG_POSTS = [
   {
     to: '/blog/the-art-of-kitchen-arrangement',
-    image: '/assets/images/6930a4b5e53eb717ee5a52b0_Blog%20Post%20Image9.jpg',
+    image: '/assets/images/6930a4b5e53eb717ee5a52b0_Blog%20Post%20Image9.webp',
     title: 'The art of kitchen arrangement',
     description: 'Craft your dream kitchen environment with expert insights and clever strategies for an effienct',
   },
   {
     to: '/blog/creating-bookish-sanctuaries',
-    image: '/assets/images/6930a49eafffb9c1360d5230_Blog%20Post%20Image8.jpg',
+    image: '/assets/images/6930a49eafffb9c1360d5230_Blog%20Post%20Image8.webp',
     title: 'Creating Bookish Sanctuaries',
     description: 'Discover how to blend clean lines with cozy elements for a balanced minimalist design.',
   },
   {
     to: '/blog/fresh-and-inviting-indoor-space',
-    image: '/assets/images/6930a48687a36268465630a9_Blog%20Post%20Image7.jpg',
+    image: '/assets/images/6930a48687a36268465630a9_Blog%20Post%20Image7.webp',
     title: 'Fresh and inviting indoor space',
     description: 'Elevate your walls with curated artwork and strategic placement ideas for a refined space.',
   },
@@ -70,7 +70,7 @@ export function HomeBlogSection() {
                 <div key={post.to} role="listitem" className="blog-collection-item reveal-card w-dyn-item">
                   <div className="blog-post-single">
                     <Link aria-label="image" to={post.to} className="blog-post-image-wrapper w-inline-block">
-                      <img src={post.image} loading="lazy" alt={post.title} className="blog-post-image" />
+                      <img src={post.image} loading="lazy" decoding="async" alt={post.title} className="blog-post-image" />
                     </Link>
                     <div className="blog-post-title-description">
                       <Link to={post.to} className="blog-post-title">
