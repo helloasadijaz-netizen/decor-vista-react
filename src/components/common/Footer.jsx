@@ -262,12 +262,28 @@ export function Footer() {
             aria-current={isHome ? 'page' : undefined}
             className={`footer-details-logo-wrapper w-inline-block${isHome ? ' w--current' : ''}`}
           >
-            <img
-              src="/assets/logo/decor-vista-wordmark.svg"
-              loading="lazy"
-              alt="Decor Vista"
-              className="footer-details-logo"
-            />
+            <svg
+              viewBox="0 0 1408 186"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Decor Vista"
+              className="footer-details-logo dv-footer-wordmark"
+            >
+              <text
+                x="704"
+                y="179"
+                textAnchor="middle"
+                fill="#A1A49A"
+                stroke="#A1A49A"
+                strokeWidth="5"
+                paintOrder="stroke"
+                strokeLinejoin="round"
+                className="dv-footer-wordmark-svg-text"
+              >
+                DECOR VISTA
+              </text>
+            </svg>
           </Link>
         </div>
       </div>

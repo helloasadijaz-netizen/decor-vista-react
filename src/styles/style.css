@@ -13072,42 +13072,81 @@ a.services-card-title-link:hover,
 }
 
 /* Footer Section */
-.footer-lockup {
+.section.footer .footer-logo-wrapper {
+  display: inline-block;
+  margin-bottom: 32px;
+}
+
+.section.footer .footer-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 10px;
+  margin-bottom: 0;
   text-decoration: none;
 }
 
-.decor-vista-footer-logo {
-  height: 48px;
+.section.footer .decor-vista-footer-logo {
+  height: 28px;
   width: auto;
-  max-width: 80px;
+  max-width: 56px;
   object-fit: contain;
   display: block;
 }
 
-.decor-vista-footer-title {
+.section.footer .decor-vista-footer-title {
   font-family: 'Bayon', sans-serif;
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 400;
   color: #FFFFFF;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   line-height: 1;
   white-space: nowrap;
 }
 
-.footer-details-logo {
-  width: 100%;
-  height: auto;
-  max-height: 160px;
-  opacity: 0.75;
-  transition: opacity 0.3s ease;
+.section.footer .footer-information-text {
+  margin: 0;
 }
 
-.footer-details-logo:hover {
+.section.footer .footer-social-media-single-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.section.footer .footer-details-logo-wrapper {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.section.footer .footer-details-logo.dv-footer-wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
   opacity: 1;
+  transition: none;
+}
+
+.section.footer .dv-footer-wordmark-svg-text {
+  font-family: 'Bayon', sans-serif;
+  font-size: 246px;
+  font-weight: 400;
+  letter-spacing: 26px;
+}
+
+@media screen and (max-width: 767px) {
+  .section.footer .footer-logo-wrapper {
+    margin-bottom: 20px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .section.footer .footer-social-media-single-icon {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 /* --------------------------------------------------------------------------
