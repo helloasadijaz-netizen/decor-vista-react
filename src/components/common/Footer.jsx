@@ -63,8 +63,8 @@ export function Footer() {
 
                   <div className="footer-information-text-wrapper">
                     <p className="footer-information-text">
-                      Discover the future of interior design and home styling with Decor Vista. Effortlessly create,
-                      elevate, and perfect your living spaces.
+                      Discover the future of Interior production with Decor Vista. Effortlessly create, edit, and
+                      perfect your tracks.
                     </p>
                   </div>
 
