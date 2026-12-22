@@ -180,7 +180,18 @@ export function HeroSection() {
           </div>
         </div>
         <div className="banner-bg-wrapper">
-          <div ref={bgRef} className="banner-bg" />
+          <img
+            ref={bgRef}
+            src="/assets/images/693019d8e901f72eea8f9300_Banner%20Image.webp"
+            srcSet="/assets/images/693019d8e901f72eea8f9300_Banner%20Image-sm.webp 768w, /assets/images/693019d8e901f72eea8f9300_Banner%20Image.webp 1440w"
+            sizes="100vw"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            alt=""
+            aria-hidden="true"
+            className="banner-bg"
+          />
           <div className="banner-bg-shape" />
           <div className="banner-dark-overlay" />
         </div>
